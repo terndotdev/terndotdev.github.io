@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>tern: your coding agents, side by side</title>
+	<meta name="description" content="A native desktop app that runs Codex, Claude Code and Antigravity side by side. Built with Rust and GPUI.">
+	<link rel="canonical" href="https://terndotdev.github.io/en/">
+	<link rel="alternate" hreflang="ko" href="https://terndotdev.github.io/">
+	<link rel="alternate" hreflang="en" href="https://terndotdev.github.io/en/">
+	<link rel="alternate" hreflang="x-default" href="https://terndotdev.github.io/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="tern">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:url" content="https://terndotdev.github.io/en/">
+	<meta property="og:title" content="Your coding agents, side by side">
+	<meta property="og:description" content="A native desktop app that runs Codex, Claude Code and Antigravity side by side.">
+	<meta property="og:image" content="https://terndotdev.github.io/assets/img/og.en.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" type="image/svg+xml" href="../assets/img/tern-light.svg" media="(prefers-color-scheme: light)">
+	<link rel="icon" type="image/svg+xml" href="../assets/img/tern-dark.svg" media="(prefers-color-scheme: dark)">
+	<link rel="preload" href="../assets/fonts/wanted-sans.woff2" as="font" type="font/woff2" crossorigin>
+	<script src="../assets/theme.js"></script>
+	<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+	<div class="wrap">
+		<a class="brand" href="./">
+			<picture>
+				<source data-dark media="(prefers-color-scheme: dark)" srcset="../assets/img/tern-dark.svg">
+				<img src="../assets/img/tern-light.svg" width="34" height="34" alt="">
+			</picture>
+			tern
+		</a>
+		<nav class="nav-links" aria-label="Main">
+			<a href="https://github.com/terndotdev/tern/tree/main/docs">Docs</a>
+			<a href="https://github.com/terndotdev/tern/releases">Releases</a>
+			<a href="https://github.com/terndotdev/tern">GitHub</a>
+		</nav>
+		<div class="nav-tools">
+			<a class="lang" href="../" hreflang="ko" lang="ko">한국어</a>
+			<button class="theme" type="button" aria-label="Switch between dark and light theme">
+				<svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
+				<svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg>
+			</button>
+			<a class="btn small" href="#download">Download</a>
+		</div>
+	</div>
+</header>
+
+<main id="main">
+	<section class="hero wrap">
+		<div class="hero-text">
+			<h1>Run your coding agents side by side</h1>
+			<p class="lead">Fix a bug in one thread while another builds a feature. tern is a native desktop app that runs the Codex, Claude Code and Antigravity installed on your computer in one fast window.</p>
+			<div class="cta">
+				<a class="btn" id="primary-download" href="#download" data-macos="Download for macOS" data-ubuntu="Download for Ubuntu" data-windows="Download for Windows" data-linux="Choose a Linux package">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+					<span>Download</span>
+				</a>
+				<details class="menu">
+					<summary class="btn quiet">All systems <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+					<ul>
+						<li><a href="https://github.com/terndotdev/tern/releases/latest/download/tern-macos-arm64.dmg">macOS (Apple Silicon) <code>.dmg</code></a></li>
+						<li><a href="https://github.com/terndotdev/tern/releases/latest/download/tern-linux-amd64.deb">Ubuntu 24.04, 26.04 <code>.deb</code></a></li>
+						<li><a href="https://github.com/terndotdev/tern/releases/latest/download/tern-linux-x86_64.pkg.tar.zst">Arch Linux, CachyOS <code>.pkg.tar.zst</code></a></li>
+						<li><a href="https://github.com/terndotdev/tern/releases/latest/download/tern-windows-x86_64.exe">Windows 11 <code>.exe</code></a></li>
+					</ul>
+				</details>
+			</div>
+			<p class="cta-note" id="download-note" data-macos="For Apple silicon Macs." data-ubuntu="For Ubuntu 24.04 and 26.04 on x86_64." data-windows="For Windows 11 on x86_64." data-linux="Packages for Ubuntu, Arch Linux and CachyOS.">For macOS, Linux and Windows.</p>
+		</div>
+
+		<div class="stage">
+			<svg class="flock" viewBox="0 0 640 440" role="img" aria-label="Three terns leaving the app window. They carry the docs-dark-mode, deps and csv-export branches, which are working, waiting for approval and done.">
+				<defs>
+					<linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="60" y1="440" x2="460" y2="120">
+						<stop offset="0" stop-color="var(--accent)" stop-opacity=".15"/>
+						<stop offset="1" stop-color="var(--accent)"/>
+					</linearGradient>
+					<symbol id="tern" viewBox="157 206 718 618">
+						<path d="M193 206C283 266 389 282 458 331C506 365 520 408 560 435C518 455 474 487 437 521C376 443 222 356 193 206Z"/>
+						<path d="M157 715C270 637 361 623 449 544C522 478 561 474 635 402C676 362 723 357 760 373L875 349C768 403 752 427 700 485C643 549 583 553 508 579C407 614 343 730 204 800C265 746 342 665 338 652C333 637 236 677 157 715Z"/>
+						<path d="M516 606C572 585 622 582 673 543C751 618 796 697 809 823C741 740 612 627 516 606Z"/>
+					</symbol>
+				</defs>
+				<g>
+					<path class="trail" d="M30 440C40 240 210 105 478 92"/>
+					<g class="fly"><use class="bird" href="#tern" x="484" y="8" width="112" height="96"/></g>
+					<text class="branch" x="474" y="130">feat/docs-dark-mode</text>
+					<text class="s working" x="474" y="151">Working</text>
+				</g>
+				<g>
+					<path class="trail" d="M130 440C150 310 260 228 402 220"/>
+					<g class="fly"><use class="bird" href="#tern" x="408" y="150" width="88" height="76"/></g>
+					<text class="branch" x="398" y="251">chore/deps</text>
+					<text class="s waiting" x="398" y="272">Approval</text>
+				</g>
+				<g>
+					<path class="trail" d="M230 440C250 380 310 344 392 340"/>
+					<g class="fly"><use class="bird" href="#tern" x="398" y="286" width="68" height="59"/></g>
+					<text class="branch" x="388" y="370">feat/csv-export</text>
+					<text class="s done" x="388" y="391">Done</text>
+				</g>
+			</svg>
+			<picture class="window">
+				<source data-dark media="(prefers-color-scheme: dark)" srcset="../assets/img/hero-dark.en-1680.webp 1680w, ../assets/img/hero-dark.en.webp 3360w" sizes="(min-width: 78rem) 72rem, 92vw">
+				<img src="../assets/img/hero-light.en.webp" srcset="../assets/img/hero-light.en-1680.webp 1680w, ../assets/img/hero-light.en.webp 3360w" sizes="(min-width: 78rem) 72rem, 92vw" width="3360" height="2100" fetchpriority="high" alt="The tern desktop app. The sidebar lists threads that are working, waiting for approval and done, each with its branch. The middle shows a thread that added a rate limit to a search API, and the right panel shows the diff of the three files it changed.">
+			</picture>
+		</div>
+	</section>
+
+	<section class="section wrap" id="agents">
+		<div class="section-head">
+			<h2>The agents you use, on the subscriptions you have</h2>
+			<p class="lead">tern runs the agents already installed and signed in on your computer. Pick a different agent and model for each thread. If one is missing, Settings can install it and sign you in.</p>
+		</div>
+		<dl class="agents">
+			<div>
+				<dt>Codex</dt>
+				<dd><p>Runs the Codex on your computer with the account you signed in to.</p></dd>
+			</div>
+			<div>
+				<dt>Claude Code</dt>
+				<dd>
+					<p><strong>Reach a limit and keep the conversation.</strong> Add several accounts and, when one reaches its usage limit, switch to another and carry on in the same thread.</p>
+					<p>Your credentials stay where Claude Code keeps them. tern never reads or stores them.</p>
+				</dd>
+			</div>
+			<div>
+				<dt>Antigravity</dt>
+				<dd><p>Runs the Antigravity on your computer in the same window as the others.</p></dd>
+			</div>
+		</dl>
+	</section>
+
+	<section class="section wrap" id="threads">
+		<div class="section-head">
+			<h2>Many threads, no mixed-up changes</h2>
+		</div>
+		<div class="feature">
+			<div class="copy">
+				<h3>A Git worktree for each thread</h3>
+				<p>Give a thread its own worktree and it can work in the same repository as the others without touching their files. The sidebar shows which thread needs you.</p>
+				<ul class="states">
+					<li><b class="working">Working</b> The agent is on it.</li>
+					<li><b class="waiting">Approval</b> It needs your decision and notifies you.</li>
+					<li><b class="done">Done</b> It has finished and notifies you.</li>
+				</ul>
+			</div>
+			<picture class="shot narrow">
+				<source data-dark media="(prefers-color-scheme: dark)" srcset="../assets/img/threads-dark.en.webp">
+				<img src="../assets/img/threads-light.en.webp" width="508" height="694" loading="lazy" alt="The tern sidebar. Five threads, each with its branch, shown as working, waiting for approval or done.">
+			</picture>
+		</div>
+		<div class="feature flip">
+			<div class="copy">
+				<h3>From diff to pull request</h3>
+				<p>Review the changes file by file, commit them and open a pull request, all in the app.</p>
+				<p>The pull request and issue pages show whether the thread on each item is waiting for you or has failed.</p>
+			</div>
+			<picture class="shot">
+				<source data-dark media="(prefers-color-scheme: dark)" srcset="../assets/img/diff-dark.en.webp">
+				<img src="../assets/img/diff-light.en.webp" width="1114" height="1058" loading="lazy" alt="The Changes panel in tern, with three changed files and the diff of rateLimit.ts.">
+			</picture>
+		</div>
+	</section>
+
+	<section class="section wrap" id="tools">
+		<div class="section-head">
+			<h2>Your tools, in the same window</h2>
+			<p class="lead">Check what your agents built without moving to another app.</p>
+		</div>
+		<ul class="tools">
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg>
+				<h3>Terminal</h3>
+				<p>Open a terminal beside the thread and run commands.</p>
+			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6.2 6.5h.01M8.7 6.5h.01"/></svg>
+				<h3>Browser</h3>
+				<p>Open web pages in the right panel.</p>
+			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5.3h3"/></svg>
+				<h3>iOS Simulator</h3>
+				<p>Open the Simulator screen in the app. <span class="only">macOS only.</span></p>
+			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 5.3h.01M9.5 18.7h5"/></svg>
+				<h3>Android Emulator</h3>
+				<p>Open the emulator screen in the app. Live video on Linux and Windows needs FFmpeg.</p>
+			</li>
+		</ul>
+	</section>
+
+	<section class="section wrap" id="native">
+		<div class="native">
+			<div class="copy">
+				<h2>Rust, from window to server</h2>
+				<p class="lead">The app is native, drawn with Rust and <a href="https://gpui.rs">GPUI</a>. The server is Rust too, and it runs alongside the app on your computer.</p>
+				<p>The server manages threads, Git and terminals, and runs Codex and Antigravity. Claude Code runs through a Node.js adapter on the Claude Agent SDK.</p>
+				<p><a href="https://github.com/terndotdev/tern/blob/main/docs/server.md">Read how the server works</a></p>
+			</div>
+			<figure class="map">
+				<figcaption>Your computer</figcaption>
+				<div class="node"><b>Desktop app</b><span>Rust + GPUI</span></div>
+				<div class="wire"></div>
+				<div class="node core"><b>Local server</b><span>Rust. Threads, Git and terminals</span></div>
+				<div class="wire"></div>
+				<div class="fan">
+					<div><div class="node"><b>Codex</b><span>Run directly</span></div></div>
+					<div><div class="node"><b>Antigravity</b><span>Run directly</span></div></div>
+					<div><div class="node"><b>Claude Code</b><span>Node.js adapter</span></div></div>
+				</div>
+			</figure>
+		</div>
+
+		<div class="open" id="open-source">
+			<div class="copy">
+				<h2>Open source, all of it</h2>
+				<p>tern is open source under AGPL-3.0-only. Read the code, file an issue or send a change.</p>
+			</div>
+			<div class="cta">
+				<a class="btn" href="https://github.com/terndotdev/tern">View on GitHub</a>
+				<a class="btn quiet" href="https://github.com/terndotdev/tern/blob/main/CONTRIBUTING.md">Contributing</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section wrap" id="download">
+		<div class="section-head">
+			<h2>Download tern</h2>
+			<p class="lead">These links always get the latest release. Once installed, the About section of Settings checks for new versions and installs them.</p>
+		</div>
+		<ul class="downloads">
+			<li data-os="macos">
+				<div><h3>macOS</h3><p>Apple Silicon</p></div>
+				<p class="how">Move it to the Applications folder and open it. Needs Node.js 18.14 or later.</p>
+				<a class="btn" href="https://github.com/terndotdev/tern/releases/latest/download/tern-macos-arm64.dmg">Download .dmg</a>
+			</li>
+			<li data-os="ubuntu">
+				<div><h3>Ubuntu</h3><p>24.04, 26.04, x86_64</p></div>
+				<div class="how">Install it from the folder you downloaded it to.<code tabindex="0">sudo apt install ./tern-linux-amd64.deb</code></div>
+				<a class="btn" href="https://github.com/terndotdev/tern/releases/latest/download/tern-linux-amd64.deb">Download .deb</a>
+			</li>
+			<li data-os="arch">
+				<div><h3>Arch Linux, CachyOS</h3><p>x86_64</p></div>
+				<div class="how">Install it from the folder you downloaded it to.<code tabindex="0">sudo pacman -U ./tern-linux-x86_64.pkg.tar.zst</code></div>
+				<a class="btn" href="https://github.com/terndotdev/tern/releases/latest/download/tern-linux-x86_64.pkg.tar.zst">Download .pkg.tar.zst</a>
+			</li>
+			<li data-os="windows">
+				<div><h3>Windows 11</h3><p>x86_64</p></div>
+				<p class="how">Installs without administrator privileges. Needs Node.js 18.14 or later. SmartScreen may warn you, so read how to verify the file in the installation guide first.</p>
+				<a class="btn" href="https://github.com/terndotdev/tern/releases/latest/download/tern-windows-x86_64.exe">Download .exe</a>
+			</li>
+		</ul>
+		<p class="after">
+			<a href="https://github.com/terndotdev/tern/blob/main/docs/install.en.md">Installation guide</a>
+			<a href="https://github.com/terndotdev/tern/releases">All releases</a>
+			<a href="https://nodejs.org">Get Node.js</a>
+		</p>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div>
+			<a class="brand" href="./">
+				<picture>
+					<source data-dark media="(prefers-color-scheme: dark)" srcset="../assets/img/tern-dark.svg">
+					<img src="../assets/img/tern-light.svg" width="34" height="34" alt="">
+				</picture>
+				tern
+			</a>
+			<p>A native desktop app that runs several coding agents side by side</p>
+		</div>
+		<div>
+			<h2>Get started</h2>
+			<ul>
+				<li><a href="#download">Download</a></li>
+				<li><a href="https://github.com/terndotdev/tern/blob/main/docs/install.en.md">Installation guide</a></li>
+				<li><a href="https://github.com/terndotdev/tern/tree/main/docs">Docs</a></li>
+			</ul>
+		</div>
+		<div>
+			<h2>Project</h2>
+			<ul>
+				<li><a href="https://github.com/terndotdev/tern">GitHub repository</a></li>
+				<li><a href="https://github.com/terndotdev/tern/issues">Issues</a></li>
+				<li><a href="https://github.com/terndotdev/tern/releases">Releases</a></li>
+			</ul>
+		</div>
+		<div>
+			<h2>License</h2>
+			<ul>
+				<li><a href="https://github.com/terndotdev/tern/blob/main/LICENSE">AGPL-3.0-only</a></li>
+				<li><a href="https://github.com/terndotdev/tern/blob/main/README.en.md#trademarks">Origin and trademarks</a></li>
+			</ul>
+		</div>
+	</div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
