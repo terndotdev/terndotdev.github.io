@@ -128,7 +128,7 @@
 			<div>
 				<dt>Claude Code</dt>
 				<dd>
-					<p><strong>Reach a limit and keep the conversation.</strong> Add several accounts and, when one reaches its usage limit, switch to another and carry on in the same thread.</p>
+					<p><strong>Reach a limit and keep the conversation.</strong> Add several accounts and, when one reaches its usage limit, switch to another and carry on in the same thread. Turn on automatic switching and tern changes accounts for you, then resumes the work that stopped.</p>
 					<p>Your credentials stay where Claude Code keeps them. tern never reads or stores them.</p>
 				</dd>
 			</div>
@@ -136,7 +136,12 @@
 				<dt>Antigravity</dt>
 				<dd><p>Runs the Antigravity on your computer in the same window as the others.</p></dd>
 			</div>
+			<div>
+				<dt>Local ACP agents</dt>
+				<dd><p>Add another agent that speaks the Agent Client Protocol (ACP) by choosing its program in Settings.</p></dd>
+			</div>
 		</dl>
+		<p class="agents-note">Skills, MCP servers and hooks you add in Settings go to every agent that supports them.</p>
 	</section>
 
 	<section class="section wrap" id="threads">
@@ -147,6 +152,7 @@
 			<div class="copy">
 				<h3>A Git worktree for each thread</h3>
 				<p>Give a thread its own worktree and it can work in the same repository as the others without touching their files. The sidebar shows which thread needs you.</p>
+				<p>While your computer is plugged in, tern keeps it from going to sleep on its own as agents work.</p>
 				<ul class="states">
 					<li><b class="working">Working</b> The agent is on it.</li>
 					<li><b class="waiting">Approval</b> It needs your decision and notifies you.</li>
@@ -171,6 +177,35 @@
 		</div>
 	</section>
 
+	<section class="section wrap" id="workflows">
+		<div class="native">
+			<div class="copy">
+				<h2>Several agents, one step at a time</h2>
+				<p class="lead">Start a workflow and agents take its steps in order. When a step needs your decision, it stops and notifies you.</p>
+				<ul class="flows">
+					<li><b>Second opinion</b> Two models answer the same question separately.</li>
+					<li><b>Implement and review</b> One agent makes the change and another reviews it.</li>
+					<li><b>Compare implementations</b> Two agents do the same task, each in its own worktree.</li>
+				</ul>
+				<p>You can also have an agent draft a new workflow. A draft never runs until you approve it.</p>
+				<p>Workflows are still taking shape. Turn them on in Settings, under Labs.</p>
+			</div>
+			<figure class="map">
+				<figcaption>Compare implementations</figcaption>
+				<div class="node"><b>Your brief</b></div>
+				<div class="wire"></div>
+				<div class="fan pair">
+					<div><div class="node"><b>Implementation A</b><span>Own worktree</span></div></div>
+					<div><div class="node"><b>Implementation B</b><span>Own worktree</span></div></div>
+				</div>
+				<div class="wire"></div>
+				<div class="node"><b>Comparison</b><span>A third agent compares both results</span></div>
+				<div class="wire"></div>
+				<div class="node core"><b>Your decision</b><span>Keep A, B or both</span></div>
+			</figure>
+		</div>
+	</section>
+
 	<section class="section wrap" id="tools">
 		<div class="section-head">
 			<h2>Your tools, in the same window</h2>
@@ -185,7 +220,17 @@
 			<li>
 				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6.2 6.5h.01M8.7 6.5h.01"/></svg>
 				<h3>Browser</h3>
-				<p>Open web pages in the right panel.</p>
+				<p>Open web pages in the right panel. Agents open and check pages in the same tabs.</p>
+			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v12.5A1.5 1.5 0 0 1 16.5 21h-9A1.5 1.5 0 0 1 6 19.5V3Z"/><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5"/></svg>
+				<h3>Files</h3>
+				<p>Browse the project’s files and edit them in place.</p>
+			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20.5 20.5-5.3-5.3"/></svg>
+				<h3>Search</h3>
+				<p>Search the contents of files across the project.</p>
 			</li>
 			<li>
 				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5.3h3"/></svg>
@@ -197,6 +242,16 @@
 				<h3>Android Emulator</h3>
 				<p>Open the emulator screen in the app. Live video on Linux and Windows needs FFmpeg.</p>
 			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M12 16.5V20M8.5 20h7"/></svg>
+				<h3>Mac apps</h3>
+				<p>Build the Mac app you are working on and use its window in the panel. <span class="only">macOS only.</span></p>
+			</li>
+			<li>
+				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.3v9.4L12 21l8-4.3V7.3L12 3Z"/><path d="m4 7.3 8 4.4 8-4.4M12 11.7V21"/></svg>
+				<h3>Docker</h3>
+				<p>See the state and logs of your containers, and start or stop them.</p>
+			</li>
 		</ul>
 	</section>
 
@@ -205,7 +260,7 @@
 			<div class="copy">
 				<h2>Rust, from window to server</h2>
 				<p class="lead">The app is native, drawn with Rust and <a href="https://gpui.rs">GPUI</a>. The server is Rust too, and it runs alongside the app on your computer.</p>
-				<p>The server manages threads, Git and terminals, and runs Codex and Antigravity. Claude Code runs through a Node.js adapter on the Claude Agent SDK.</p>
+				<p>The server manages threads, Git and terminals, and runs Codex, Antigravity and local ACP agents. Claude Code runs through a Node.js adapter on the Claude Agent SDK.</p>
 				<p><a href="https://github.com/terndotdev/tern/blob/main/docs/server.md">Read how the server works</a></p>
 			</div>
 			<figure class="map">
@@ -236,8 +291,8 @@
 
 	<section class="section wrap" id="download">
 		<div class="section-head">
-			<h2>Download tern</h2>
-			<p class="lead">These links always get the latest release. Once installed, the About section of Settings checks for new versions and installs them.</p>
+			<h2>Download</h2>
+			<p class="lead">These links always get the latest release. Once installed, the sidebar tells you when a new version is out, and you can update from inside the app.</p>
 		</div>
 		<ul class="downloads">
 			<li data-os="macos">
@@ -257,10 +312,11 @@
 			</li>
 			<li data-os="windows">
 				<div><h3>Windows 11</h3><p>x86_64</p></div>
-				<p class="how">Installs without administrator privileges. Needs Node.js 18.14 or later. SmartScreen may warn you, so read how to verify the file in the installation guide first.</p>
+				<p class="how">Installs without administrator privileges. Needs Node.js 18.14 or later, and the last page of Setup links to it if it is missing. SmartScreen may warn you, so read how to verify the file in the installation guide first.</p>
 				<a class="btn" href="https://github.com/terndotdev/tern/releases/latest/download/tern-windows-x86_64.exe">Download .exe</a>
 			</li>
 		</ul>
+		<p class="move">Coming from tern on another computer? Backup and migration in Settings moves your settings and conversations in one file. The file holds no account sign-ins, so you sign in again.</p>
 		<p class="after">
 			<a href="https://github.com/terndotdev/tern/blob/main/docs/install.en.md">Installation guide</a>
 			<a href="https://github.com/terndotdev/tern/releases">All releases</a>
